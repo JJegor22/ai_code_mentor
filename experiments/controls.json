@@ -1,0 +1,68 @@
+[
+  {
+    "bug_id": 522306,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "runtime_error",
+    "failed_id": 7236,
+    "ok": true
+  },
+  {
+    "bug_id": 862923,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "wrong_answer",
+    "failed_id": 24604,
+    "ok": true
+  },
+  {
+    "bug_id": 833766,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "wrong_answer",
+    "failed_id": 10253,
+    "ok": true
+  },
+  {
+    "bug_id": 820071,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "wrong_answer",
+    "failed_id": 27414,
+    "ok": true
+  },
+  {
+    "bug_id": 348042,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "wrong_answer",
+    "failed_id": 20430,
+    "ok": true
+  },
+  {
+    "bug_id": 630506,
+    "correct_route": [
+      "check_tests",
+      "execute",
+      "accepted"
+    ],
+    "buggy_status": "wrong_answer",
+    "failed_id": 2057,
+    "ok": true
+  }
+]

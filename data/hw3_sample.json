@@ -1,0 +1,144 @@
+{
+  "kind": "manually_traced_sample",
+  "database_sha256": "08eb9e6cca889cae5608bab19dcd6ce120260f09dd53162cd18eb4db8d64cd71",
+  "cases": [
+    {
+      "problem_id": "p03075",
+      "statement": "\n﻿Score: 100 points\n\n\nProblem Statement\nIn AtCoder city, there are five antennas standing in a straight line. They are called Antenna A, B, C, D and E from west to east, and their coordinates are a, b, c, d and e, respectively.\nTwo antennas can communicate directly if the distance between them is k or less, and they cannot if the distance is greater than k.\nDetermine if there exists a pair of antennas that cannot communicate directly.\nHere, assume that the distance between two antennas at coordinates p and q (p < q) is q - p.  \n\n\n\n\nConstraints\n\na, b, c, d, e and k are integers between 0 and 123 (inclusive).\na < b < c < d < e\n\n\n\n\n\n\n\nInput\nInput is given from Standard Input in the following format:\na\nb\nc\nd\ne\nk\n\n\n\n\n\nOutput\nPrint :( if there exists a pair of antennas that cannot communicate directly, and print Yay! if there is no such pair.\n\n\n\n\n\n\nSample Input 11\n2\n4\n8\n9\n15\n\n\n\n\n\nSample Output 1Yay!\n\nIn this case, there is no pair of antennas that cannot communicate directly, because:\n\nthe distance between A and B is 2 - 1 = 1\nthe distance between A and C is 4 - 1 = 3\nthe distance between A and D is 8 - 1 = 7\nthe distance between A and E is 9 - 1 = 8\nthe distance between B and C is 4 - 2 = 2\nthe distance between B and D is 8 - 2 = 6\nthe distance between B and E is 9 - 2 = 7\nthe distance between C and D is 8 - 4 = 4\nthe distance between C and E is 9 - 4 = 5\nthe distance between D and E is 9 - 8 = 1\n\nand none of them is greater than 15. Thus, the correct output is Yay!.\n\n\n\n\n\nSample Input 215\n18\n26\n35\n36\n18\n\n\n\n\n\nSample Output 2:(\n\nIn this case, the distance between antennas A and D is 35 - 15 = 20 and exceeds 18, so they cannot communicate directly.\nThus, the correct output is :(.\n\n",
+      "tests": [
+        {
+          "id": 7236,
+          "stdin": "15\n5\n4\n1\n38\n8",
+          "expected": ":(\n"
+        }
+      ],
+      "bug_id": 522306,
+      "split": "dev",
+      "buggy": "a,_,_,_,e,k=[int(input()) for i in range(6)]\nprint(\":(\" if e-a>ks else \"Yay!\")\n",
+      "fixed": "a,_,_,_,e,k=[int(input()) for i in range(6)]\nprint(\":(\" if e-a>k else \"Yay!\")",
+      "cause": "Условие обращается к неопределённому ks.",
+      "observation": {
+        "status": "runtime_error",
+        "passed": 0,
+        "total": 1,
+        "evidence": "NameError",
+        "failed_id": 7236
+      }
+    },
+    {
+      "problem_id": "p03992",
+      "statement": "\nScore : 100 points\n\n\nProblem StatementThis contest is CODE FESTIVAL.\nHowever, Mr. Takahashi always writes it CODEFESTIVAL, omitting the single space between CODE and FESTIVAL.\nSo he has decided to make a program that puts the single space he omitted.\nYou are given a string s with 12 letters.\nOutput the string putting a single space between the first 4 letters and last 8 letters in the string s.\n\n\n\n\nConstraints\ns contains exactly 12 letters.\nAll letters in s are uppercase English letters.\n\n\n\n\n\n\n\nInputThe input is given from Standard Input in the following format:\ns\n\n\n\n\n\nOutputPrint the string putting a single space between the first 4 letters and last 8 letters in the string s.\nPut a line break at the end.\n\n\n\n\n\n\nSample Input 1CODEFESTIVAL\n\n\n\n\n\nSample Output 1CODE FESTIVAL\n\nPutting a single space between the first 4 letters and last 8 letters in CODEFESTIVAL makes it CODE FESTIVAL.\n\n\n\n\n\nSample Input 2POSTGRADUATE\n\n\n\n\n\nSample Output 2POST GRADUATE\n\n\n\n\n\n\nSample Input 3ABCDEFGHIJKL\n\n\n\n\n\nSample Output 3ABCD EFGHIJKL\n\n\n",
+      "tests": [
+        {
+          "id": 24604,
+          "stdin": "QFSTGOBUFBTQ",
+          "expected": "QFST GOBUFBTQ\n"
+        }
+      ],
+      "bug_id": 862923,
+      "split": "dev",
+      "buggy": "s = input()\n\nprint(s[:4] + \" \" + s[5:])",
+      "fixed": "s = input()\n \nprint(s[:4] + \" \" + s[4:])",
+      "cause": "Вторая часть среза пропускает пятый символ.",
+      "observation": {
+        "status": "wrong_answer",
+        "passed": 0,
+        "total": 1,
+        "evidence": "",
+        "failed_id": 24604
+      }
+    },
+    {
+      "problem_id": "p03814",
+      "statement": "\nScore : 200 points\n\n\nProblem StatementSnuke has decided to construct a string that starts with A and ends with Z, by taking out a substring of a string s (that is, a consecutive part of s).\nFind the greatest length of the string Snuke can construct. Here, the test set guarantees that there always exists a substring of s that starts with A and ends with Z.\n\n\n\n\nConstraints\n1 ≦ |s| ≦ 200{,}000\ns consists of uppercase English letters.\nThere exists a substring of s that starts with A and ends with Z.\n\n\n\n\n\n\n\nInputThe input is given from Standard Input in the following format:\ns\n\n\n\n\n\nOutputPrint the answer.\n\n\n\n\n\n\nSample Input 1QWERTYASDFZXCV\n\n\n\n\n\nSample Output 15\n\nBy taking out the seventh through eleventh characters, it is possible to construct ASDFZ, which starts with A and ends with Z.\n\n\n\n\n\nSample Input 2ZABCZ\n\n\n\n\n\nSample Output 24\n\n\n\n\n\n\nSample Input 3HASFJGHOGAKZZFEGA\n\n\n\n\n\nSample Output 312\n\n\n",
+      "tests": [
+        {
+          "id": 10253,
+          "stdin": "HASFJGGOGAK[ZFEIA",
+          "expected": "12\n"
+        }
+      ],
+      "bug_id": 833766,
+      "split": "dev",
+      "buggy": "S = input()\nprint(len(S) -S[::-1].find(\"Z\") -S.find(\"A\") +2)",
+      "fixed": "S = input()\nprint(len(S) -S[::-1].find(\"Z\") -S.find(\"A\"))",
+      "cause": "К вычисленной длине участка ошибочно прибавлено два.",
+      "observation": {
+        "status": "wrong_answer",
+        "passed": 0,
+        "total": 1,
+        "evidence": "",
+        "failed_id": 10253
+      }
+    },
+    {
+      "problem_id": "p03777",
+      "statement": "\nScore : 100 points\n\n\nProblem StatementTwo deer, AtCoDeer and TopCoDeer, are playing a game called Honest or Dishonest.\nIn this game, an honest player always tells the truth, and an dishonest player always tell lies.\nYou are given two characters a and b as the input. Each of them is either H or D, and carries the following information:\nIf a=H, AtCoDeer is honest; if a=D, AtCoDeer is dishonest.\nIf b=H, AtCoDeer is saying that TopCoDeer is honest; if b=D, AtCoDeer is saying that TopCoDeer is dishonest.\nGiven this information, determine whether TopCoDeer is honest.\n\n\n\n\nConstraints\na=H or a=D.\nb=H or b=D.\n\n\n\n\n\n\n\nInputThe input is given from Standard Input in the following format:\na b\n\n\n\n\n\nOutputIf TopCoDeer is honest, print H. If he is dishonest, print D.\n\n\n\n\n\n\nSample Input 1H H\n\n\n\n\n\nSample Output 1H\n\nIn this input, AtCoDeer is honest. Hence, as he says, TopCoDeer is honest.\n\n\n\n\n\nSample Input 2D H\n\n\n\n\n\nSample Output 2D\n\nIn this input, AtCoDeer is dishonest. Hence, contrary to what he says, TopCoDeer is dishonest.\n\n\n\n\n\nSample Input 3D D\n\n\n\n\n\nSample Output 3H\n\n\n",
+      "tests": [
+        {
+          "id": 27414,
+          "stdin": "D H",
+          "expected": "D"
+        }
+      ],
+      "bug_id": 820071,
+      "split": "test",
+      "buggy": "a, b = input().split()\nprint('H' if a==b else 'NO')",
+      "fixed": "a, b = input().split()\nprint('H' if a==b else 'D')",
+      "cause": "При разных буквах печатается NO вместо требуемого D.",
+      "observation": {
+        "status": "wrong_answer",
+        "passed": 0,
+        "total": 1,
+        "evidence": "",
+        "failed_id": 27414
+      }
+    },
+    {
+      "problem_id": "p02778",
+      "statement": "\nScore : 200 points\n\n\nProblem Statement\nGiven is a string S. Replace every character in S with x and print the result.\n\n\n\n\nConstraints\n\nS is a string consisting of lowercase English letters.\nThe length of S is between 1 and 100 (inclusive).\n\n\n\n\n\n\n\nInput\nInput is given from Standard Input in the following format:\nS\n\n\n\n\n\nOutput\nReplace every character in S with x and print the result.\n\n\n\n\n\n\nSample Input 1sardine\n\n\n\n\n\nSample Output 1xxxxxxx\n\nReplacing every character in S with x results in xxxxxxx.\n\n\n\n\n\nSample Input 2xxxx\n\n\n\n\n\nSample Output 2xxxx\n\n\n\n\n\n\nSample Input 3gone\n\n\n\n\n\nSample Output 3xxxx\n\n\n",
+      "tests": [
+        {
+          "id": 20430,
+          "stdin": "xzuw",
+          "expected": "xxxx\n"
+        }
+      ],
+      "bug_id": 348042,
+      "split": "test",
+      "buggy": "N=input()\ni=0\nwhile i<=len(N):\n  print(\"x\" ,end='')\n  i+=1",
+      "fixed": "N=input()\ni=0\nwhile i<len(N):\n  print(\"x\" ,end='')\n  i+=1",
+      "cause": "Цикл включает индекс, равный длине строки.",
+      "observation": {
+        "status": "wrong_answer",
+        "passed": 0,
+        "total": 1,
+        "evidence": "",
+        "failed_id": 20430
+      }
+    },
+    {
+      "problem_id": "p03292",
+      "statement": "\nScore : 100 points\n\n\nProblem StatementYou have three tasks, all of which need to be completed.\nFirst, you can complete any one task at cost 0.\nThen, just after completing the i-th task, you can complete the j-th task at cost |A_j - A_i|.\nHere, |x| denotes the absolute value of x.\nFind the minimum total cost required to complete all the task.\n\n\n\n\nConstraints\nAll values in input are integers.\n1 \\leq A_1, A_2, A_3 \\leq 100\n\n\n\n\n\n\n\nInputInput is given from Standard Input in the following format:\nA_1 A_2 A_3\n\n\n\n\n\nOutputPrint the minimum total cost required to complete all the task.\n\n\n\n\n\n\nSample Input 11 6 3\n\n\n\n\n\nSample Output 15\n\nWhen the tasks are completed in the following order, the total cost will be 5, which is the minimum:\n\nComplete the first task at cost 0.\nComplete the third task at cost 2.\nComplete the second task at cost 3.\n\n\n\n\n\n\nSample Input 211 5 5\n\n\n\n\n\nSample Output 26\n\n\n\n\n\n\nSample Input 3100 100 100\n\n\n\n\n\nSample Output 30\n\n\n",
+      "tests": [
+        {
+          "id": 2057,
+          "stdin": "17 -1 1",
+          "expected": "18\n"
+        }
+      ],
+      "bug_id": 630506,
+      "split": "test",
+      "buggy": "\nS=list(map(int,input().split()))\nS.sort\nsum=0\nsum += (S[2]-S[0])\nprint(sum)",
+      "fixed": "\nS=list(map(int,input().split()))\nS.sort()\nsum=0\nsum += (S[2]-S[0])\nprint(sum)",
+      "cause": "Метод sort получен, но не вызван, крайние числа не упорядочены.",
+      "observation": {
+        "status": "wrong_answer",
+        "passed": 0,
+        "total": 1,
+        "evidence": "",
+        "failed_id": 2057
+      }
+    }
+  ]
+}
