@@ -1,0 +1,43 @@
+{
+  "database_sha256": "08eb9e6cca889cae5608bab19dcd6ce120260f09dd53162cd18eb4db8d64cd71",
+  "comparator": "crlf-and-one-final-lf-v1",
+  "seed": 42,
+  "counts": {
+    "dev.active": {
+      "pairs": 163163,
+      "problems": 1640
+    },
+    "dev.code": {
+      "pairs": 163163,
+      "problems": 1640
+    },
+    "dev.statement": {
+      "pairs": 163138,
+      "problems": 1639
+    },
+    "dev.tests": {
+      "pairs": 160029,
+      "problems": 1582
+    },
+    "test.active": {
+      "pairs": 15634,
+      "problems": 272
+    },
+    "test.code": {
+      "pairs": 15634,
+      "problems": 272
+    },
+    "test.statement": {
+      "pairs": 15614,
+      "problems": 271
+    },
+    "test.tests": {
+      "pairs": 15608,
+      "problems": 270
+    }
+  },
+  "eligible_tasks": {
+    "dev": 1582,
+    "test": 270
+  }
+}
